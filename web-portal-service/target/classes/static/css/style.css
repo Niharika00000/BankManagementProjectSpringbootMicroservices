@@ -1,0 +1,461 @@
+/* ==========================================================================
+   Bank Portal — "Ledger" design system
+   A back-office statement/ledger aesthetic: paper ground, ink + ledger-green
+   + brass accents, monospace figures, ruled-line inputs.
+   Layered on top of Bootstrap 5.3.3 (structure only — visuals overridden).
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Spectral:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+
+:root {
+  --paper:        #f7f4ec;
+  --paper-raised: #fffdf8;
+  --ink:          #1c231f;
+  --ink-soft:     #4a4640;
+  --ledger:       #1b3a5c;
+  --ledger-dark:  #0f2740;
+  --ledger-tint:  #e7edf3;
+  --brass:        #a97c3f;
+  --brass-light:  #c9a467;
+  --rule:         #ddd5c2;
+  --rule-strong:  #c7bda3;
+  --brick:        #9c3b2e;
+  --brick-tint:   #f6e6e2;
+  --sage:         #4c7a5d;
+  --sage-tint:    #e6efe6;
+  --radius: 3px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  background-color: var(--paper);
+}
+
+body {
+  color: var(--ink);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+h1, h2, h3, h4 {
+  font-family: 'Spectral', Georgia, serif;
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+
+h2 {
+  font-size: 1.6rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 2px solid var(--ink);
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+
+.container {
+  max-width: 1120px;
+}
+
+/* ---------- Numeric / data columns get the ledger typewriter treatment ---------- */
+.table tbody,
+code, pre {
+  font-family: 'IBM Plex Mono', 'Courier New', monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   Navbar — ledger tab bar
+   ========================================================================== */
+.navbar {
+  background: var(--ledger-dark) !important;
+  border-bottom: 3px solid var(--brass);
+  box-shadow: none;
+  padding-top: 0.9rem;
+  padding-bottom: 0.9rem;
+}
+
+.navbar-brand {
+  font-family: 'Spectral', serif;
+  font-weight: 700;
+  font-size: 1.25rem;
+  color: var(--paper) !important;
+  letter-spacing: 0.01em;
+}
+
+.navbar-brand::before {
+  content: "§ ";
+  color: var(--brass-light);
+}
+
+.navbar-nav .nav-link {
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: rgba(247, 244, 236, 0.72) !important;
+  padding: 0.5rem 0.9rem !important;
+  border-radius: var(--radius);
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.navbar-nav .nav-link:hover,
+.navbar-nav .nav-link:focus-visible {
+  color: var(--paper) !important;
+  background-color: rgba(201, 164, 103, 0.16);
+}
+
+.navbar-nav .nav-link.active {
+  color: var(--paper) !important;
+  background-color: rgba(201, 164, 103, 0.24);
+}
+
+.navbar-toggler {
+  border-color: rgba(247, 244, 236, 0.3);
+}
+
+.dropdown-menu {
+  background-color: var(--paper-raised);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  box-shadow: 0 10px 28px rgba(21, 48, 36, 0.18);
+  padding: 0.3rem;
+}
+
+.dropdown-item {
+  font-size: 0.88rem;
+  border-radius: var(--radius);
+  padding: 0.45rem 0.75rem;
+}
+
+.dropdown-item:hover,
+.dropdown-item:focus {
+  background-color: var(--ledger-tint);
+  color: var(--ledger-dark);
+}
+
+/* ==========================================================================
+   Hero (home page)
+   ========================================================================== */
+.bg-light.rounded-3 {
+  background: var(--paper-raised) !important;
+  border: 1px solid var(--rule);
+  border-left: 4px solid var(--brass);
+  border-radius: var(--radius) !important;
+}
+
+.display-5 {
+  font-family: 'Spectral', serif;
+  color: var(--ledger-dark);
+  border: none;
+}
+
+/* ==========================================================================
+   Cards
+   ========================================================================== */
+.card {
+  background-color: var(--paper-raised);
+  border: 1px solid var(--rule);
+  border-top: 3px solid var(--ledger);
+  border-radius: var(--radius);
+  box-shadow: 0 1px 2px rgba(28, 35, 31, 0.04);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.card:hover {
+  border-top-color: var(--brass);
+  box-shadow: 0 6px 18px rgba(28, 35, 31, 0.08);
+}
+
+.card-title {
+  font-family: 'Spectral', serif;
+  font-weight: 600;
+  color: var(--ledger-dark);
+}
+
+.card-text {
+  color: var(--ink-soft);
+  font-size: 0.88rem;
+}
+
+/* ==========================================================================
+   Buttons — stamped, small radius, tracked caps
+   ========================================================================== */
+.btn {
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-radius: var(--radius);
+  padding: 0.5rem 1.1rem;
+  border-width: 1.5px;
+}
+
+.btn-sm {
+  font-size: 0.72rem;
+  padding: 0.3rem 0.65rem;
+  letter-spacing: 0.04em;
+}
+
+.btn-primary {
+  background-color: var(--ledger);
+  border-color: var(--ledger);
+  color: var(--paper);
+}
+.btn-primary:hover, .btn-primary:focus {
+  background-color: var(--ledger-dark);
+  border-color: var(--ledger-dark);
+}
+
+.btn-success {
+  background-color: var(--sage);
+  border-color: var(--sage);
+  color: var(--paper);
+}
+.btn-success:hover, .btn-success:focus {
+  background-color: #3c6249;
+  border-color: #3c6249;
+}
+
+.btn-danger {
+  background-color: var(--paper-raised);
+  border-color: var(--brick);
+  color: var(--brick);
+}
+.btn-danger:hover, .btn-danger:focus {
+  background-color: var(--brick);
+  border-color: var(--brick);
+  color: var(--paper);
+}
+
+.btn-outline-secondary {
+  background-color: transparent;
+  border-color: var(--rule-strong);
+  color: var(--ink-soft);
+}
+.btn-outline-secondary:hover {
+  background-color: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--brass);
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   Tables — statement rows, hairlines only, no vertical grid
+   ========================================================================== */
+.table {
+  background-color: var(--paper-raised);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: none;
+}
+
+.table thead th {
+  background-color: var(--ledger);
+  color: var(--paper);
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  border: none;
+  padding: 0.7rem 1rem;
+}
+
+.table td {
+  padding: 0.65rem 1rem;
+  border-top: 1px solid var(--rule);
+  border-bottom: none;
+  vertical-align: middle;
+  font-size: 0.88rem;
+  color: var(--ink);
+}
+
+.table-striped > tbody > tr:nth-of-type(odd) > * {
+  background-color: var(--paper);
+}
+
+.table-hover > tbody > tr:hover > * {
+  background-color: var(--ledger-tint);
+}
+
+.table td:first-child {
+  color: var(--ink-soft);
+  font-weight: 500;
+}
+
+/* ==========================================================================
+   Badges — rubber-stamp status marks
+   ========================================================================== */
+.badge {
+  font-family: 'IBM Plex Mono', monospace;
+  font-weight: 600;
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.32em 0.6em;
+  border-radius: var(--radius);
+  border: 1.5px solid transparent;
+}
+
+.badge.bg-success {
+  background-color: var(--sage-tint) !important;
+  color: var(--sage) !important;
+  border-color: var(--sage);
+}
+
+.badge.bg-secondary {
+  background-color: var(--brick-tint) !important;
+  color: var(--brick) !important;
+  border-color: var(--brick);
+}
+
+/* ==========================================================================
+   Forms — the signature: ruled ledger lines, not boxes
+   ========================================================================== */
+.form-label {
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--brass);
+  margin-bottom: 0.35rem;
+}
+
+.form-control,
+.form-select {
+  background-color: transparent;
+  border: none;
+  border-bottom: 1.5px solid var(--rule-strong);
+  border-radius: 0;
+  padding: 0.5rem 0.15rem;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.92rem;
+  color: var(--ink);
+  box-shadow: none;
+}
+
+.form-control::placeholder {
+  color: var(--rule-strong);
+  font-style: italic;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-bottom: 2px solid var(--brass);
+  box-shadow: none;
+  background-color: rgba(169, 124, 63, 0.04);
+}
+
+.form-select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath fill='%23a97c3f' d='M0 0l6 8 6-8z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.2rem center;
+  background-size: 0.65rem;
+}
+
+.form-check-input {
+  border-color: var(--rule-strong);
+}
+.form-check-input:checked {
+  background-color: var(--ledger);
+  border-color: var(--ledger);
+}
+
+.text-danger {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.76rem;
+  color: var(--brick) !important;
+}
+
+/* ==========================================================================
+   Alerts — filed-notice strips
+   ========================================================================== */
+.alert {
+  background-color: var(--paper-raised);
+  border: 1px solid var(--rule);
+  border-left: 4px solid transparent;
+  border-radius: var(--radius);
+  font-size: 0.88rem;
+}
+
+.alert-success {
+  border-left-color: var(--sage);
+  color: var(--sage);
+}
+
+.alert-danger {
+  border-left-color: var(--brick);
+  color: var(--brick);
+}
+
+/* ==========================================================================
+   Misc
+   ========================================================================== */
+.text-muted {
+  color: var(--ink-soft) !important;
+}
+
+a {
+  color: var(--ledger);
+}
+a:hover {
+  color: var(--brass);
+}
+
+::selection {
+  background-color: var(--brass-light);
+  color: var(--ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
+
+/* ==========================================================================
+   Auth pages — login / signup card
+   ========================================================================== */
+.auth-card {
+  background-color: var(--paper-raised);
+  border: 1px solid var(--rule);
+  border-top: 3px solid var(--brass);
+  border-radius: var(--radius);
+  box-shadow: 0 6px 18px rgba(28, 35, 31, 0.06);
+  padding: 2.25rem 2rem;
+  margin: 2.5rem 0;
+}
+
+.auth-card h2 {
+  text-align: center;
+  border-bottom: none;
+  padding-bottom: 0;
+  margin-bottom: 0.5rem;
+  justify-content: center;
+}
+
+.auth-switch {
+  text-align: center;
+  margin-top: 1.5rem;
+  margin-bottom: 0;
+  font-size: 0.88rem;
+  color: var(--ink-soft);
+}
+
+.auth-switch a {
+  font-weight: 600;
+}

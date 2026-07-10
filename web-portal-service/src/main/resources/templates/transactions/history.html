@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Transaction History</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/css/style.css" rel="stylesheet">
+</head>
+<body>
+<div th:replace="~{fragments/nav :: nav}"></div>
+<div class="container">
+    <h2>Transaction History</h2>
+
+    <div th:if="${errorMessage}" class="alert alert-danger" th:text="${errorMessage}"></div>
+
+    <form th:action="@{/transactions/history}" method="get" class="row g-3 mt-2 mb-4">
+        <div class="col-md-4">
+            <label class="form-label">Account ID</label>
+            <input type="number" name="accountId" th:value="${accountId}" class="form-control" required/>
+        </div>
+        <div class="col-md-4 d-flex align-items-end">
+            <button type="submit" class="btn btn-primary">Search</button>
+        </div>
+    </form>
+
+    <table class="table table-striped table-hover" th:if="${accountId != null}">
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Type</th>
+            <th>Amount</th>
+            <th>Target Account</th>
+            <th>Balance After</th>
+            <th>Date</th>
+            <th>Description</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="t : ${transactions}">
+            <td th:text="${t.transactionId}"></td>
+            <td th:text="${t.transactionType}"></td>
+            <td th:text="${t.amount}"></td>
+            <td th:text="${t.targetAccountId} ?: '-'"></td>
+            <td th:text="${t.balanceAfterTransaction}"></td>
+            <td th:text="${t.transactionDate}"></td>
+            <td th:text="${t.description}"></td>
+        </tr>
+        <tr th:if="${#lists.isEmpty(transactions)}">
+            <td colspan="7" class="text-center text-muted">No transactions found.</td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
